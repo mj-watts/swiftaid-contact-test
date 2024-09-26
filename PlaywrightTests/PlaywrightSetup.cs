@@ -7,7 +7,7 @@ public class PlaywrightSetup
         playwright = await Playwright.CreateAsync();
         browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
-            Headless = false,
+            Headless = true,
         });
         context = await browser.NewContextAsync();
         page = await context.NewPageAsync();
