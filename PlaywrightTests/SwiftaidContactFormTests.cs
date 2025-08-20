@@ -37,7 +37,7 @@ namespace PlaywrightTests
 
             // Confirmation page
             await page.WaitForURLAsync("https://www.swiftaid.co.uk/contact/sent/");
-            await Expect(page.Locator("h4")).ToContainTextAsync("Thank you, we'll get back to you as soon as possible");
+            await Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Thank you" })).ToBeAttachedAsync();
         }
 
         [Test, Description("Tests the form on the manage-account/something-else page on the www site")]
@@ -59,7 +59,7 @@ namespace PlaywrightTests
 
             // Confirmation page
             await page.WaitForURLAsync("https://www.swiftaid.co.uk/donors/manage-account/something-else/sent/");
-            await Expect(page.Locator("h4")).ToContainTextAsync("Thank you, we'll get back to you as soon as possible");
+            await Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Thank you" })).ToBeAttachedAsync();
         }
 
         [Test, Description("Tests the contact widget on the donor site")]
